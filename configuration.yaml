@@ -1,0 +1,147 @@
+# =============================================================================
+# Segmentation Benchmark - single source of truth for every run.
+# Every value used by a run is copied into results/raw/<model>.json and
+# logs/<model>/run_config.yaml, so results can always be traced to settings.
+# =============================================================================
+
+project:
+  name: Segmentation_Benchmark
+  author: ""                # optional: name shown in report/REPORT.md (left empty in the public repo)
+  seed: 42
+  device: auto              # auto | cuda | mps | cpu
+  num_workers: 4
+  run_id: null              # null -> timestamp is generated
+
+paths:
+  data_dir: data
+  coco_root: data/coco      # expects annotations/ and train2017/ val2017/ inside
+  checkpoints_dir: checkpoints
+  results_dir: results
+  logs_dir: logs
+
+# ----------------------------------------------------------------------------
+# Dataset (COCO 2017 subset). Class 0 = background, 255 = ignore.
+# ----------------------------------------------------------------------------
+data:
+  classes: [background, person, car, bicycle, dog, cat]
+  coco_names: [person, car, bicycle, dog, cat]   # foreground order = ids 1..5
+  ignore_index: 255
+  # Train is sampled from COCO train2017; val/test are disjoint samples from
+  # COCO val2017 (so COCO-pretrained instance models never saw a test image).
+  train_size: 5000
+  val_size: 1000
+  test_size: 1000
+  min_instance_area: 0       # images need >=1 non-crowd target instance
+  download_missing: true     # download only the selected images from cocodataset.org
+  # If the instructor provides split files, put three txt files (one COCO image id
+  # per line) here and they will be used instead of sampling.
+  instructor_split_dir: null
+
+  image_size: 512            # 512x512 (use 256 if compute is limited)
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:                 # training only, applied in this order
+  enabled: true               # false -> training uses the deterministic eval transform (ablation)
+  scale_range: [0.75, 1.5]    # 1) resize to image_size * s
+  crop: true                  # 2) random crop / pad back to image_size
+  hflip_p: 0.5                # 3) horizontal flip
+  rotation_deg: 10            # 4) random rotation in [-deg, deg] (mask: nearest, fill=ignore)
+  color_jitter:               # 5) image only
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.02
+
+# ----------------------------------------------------------------------------
+# Common semantic training protocol
+# ----------------------------------------------------------------------------
+semantic_training:
+  epochs: 25
+  batch_size: 8
+  eval_batch_size: 8
+  optimizer: adamw
+  lr: 0.0001
+  weight_decay: 0.0001
+  scheduler: cosine          # cosine | none
+  amp: auto                  # auto -> enabled on CUDA only
+  loss: {ce_weight: 0.5, dice_weight: 0.5, dice_smooth: 1.0}
+  pretrained: true           # ImageNet encoder weights for every semantic model
+
+semantic_models:
+  fcn_resnet50:  {display: FCN-ResNet50}
+  unet:          {display: U-Net}
+  unetplusplus:  {display: U-Net++}
+  segnet:        {display: SegNet}
+  deeplabv3:     {display: DeepLabV3-ResNet50}
+  pspnet:        {display: PSPNet}
+  segformer:     {display: SegFormer-B0, hf_checkpoint: nvidia/mit-b0}
+
+# ----------------------------------------------------------------------------
+# Instance track
+# ----------------------------------------------------------------------------
+instance_training:
+  epochs: 25
+  batch_size: 4              # Mask R-CNN (YOLO uses yolo_seg.batch)
+  optimizer: adamw
+  lr: 0.0001
+  weight_decay: 0.0001
+  amp: auto
+
+instance_models:
+  maskrcnn:
+    display: Mask R-CNN (R50-FPN)
+    weights: COCO_V1          # COCO_V1 | IMAGENET (backbone only) | NONE (random init)
+    min_size: 512             # torchvision internal resize (shorter side)
+    max_size: 512             # longest side <= 512, comparable to YOLO imgsz
+    trainable_backbone_layers: 3
+  yolo_seg:
+    display: YOLO11n-seg
+    checkpoint: yolo11n-seg.pt  # Ultralytics COCO-pretrained segmentation checkpoint
+    imgsz: 512
+    batch: 8
+    workers: 4
+
+instance_eval:
+  score_threshold: 0.001     # keep low-confidence detections for AP
+  max_detections: 100
+  nms_iou: 0.6               # YOLO NMS IoU
+  vis_score_threshold: 0.5   # only for drawing overlays
+
+# ----------------------------------------------------------------------------
+# Traditional baseline (no deep learning)
+# ----------------------------------------------------------------------------
+traditional:
+  per_image_k: 4             # qualitative per-image K-Means
+  global_k: 32               # global K-Means for the training-only class mapping
+  features: lab              # lab | lab_xy
+  pixels_per_image: 2000     # pixels sampled per training image to fit K-Means
+  max_train_images: 1000
+
+# ----------------------------------------------------------------------------
+# Evaluation / efficiency
+# ----------------------------------------------------------------------------
+evaluation:
+  boundary_tolerance_px: 2   # at 512x512 evaluation resolution
+  save_all_pred_masks: true
+  num_visualizations: 12
+  small_object_bins: {small: 1024, medium: 9216}   # COCO area thresholds (32^2, 96^2) in original pixels
+
+efficiency:
+  warmup_iters: 10
+  timed_images: 100
+  throughput_batch_size: 8
+
+# ----------------------------------------------------------------------------
+# --smoke overrides (tiny end-to-end pipeline check; NOT for the report)
+# ----------------------------------------------------------------------------
+smoke:
+  data: {train_size: 24, val_size: 8, test_size: 8, image_size: 128}
+  semantic_training: {epochs: 1, batch_size: 4, eval_batch_size: 4}
+  instance_training: {epochs: 1, batch_size: 2}
+  instance_models: {maskrcnn: {min_size: 128, max_size: 128}, yolo_seg: {imgsz: 128, batch: 4, workers: 0}}
+  traditional: {max_train_images: 8, pixels_per_image: 500}
+  efficiency: {warmup_iters: 1, timed_images: 4, throughput_batch_size: 2}
+  evaluation: {num_visualizations: 2}
+  project: {num_workers: 0}
+  paths: {checkpoints_dir: smoke/checkpoints, results_dir: smoke/results, logs_dir: smoke/logs, data_dir: smoke/data}

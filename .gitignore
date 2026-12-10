@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+data/coco/
+data/yolo/
+data/masks/
+checkpoints/
+smoke/
+*.pt
+*.pkl
+yolo11n-seg.pt
+yolo11n.pt
+
+# assignment handout and scratch (not part of the submission)
+instructions.docx
+instructions.*
+_to_delete/
+# regenerable / large data (re-create with: python run_benchmark.py --task prepare)
+data/annotations/
+data/PREPARED.json
+# full-size prediction masks are large; panels/ and qualitative/ examples are committed
+results/predictions/*/masks/
+checkpoints/
+*.part
+.pytest_cache/

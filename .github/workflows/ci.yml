@@ -1,0 +1,28 @@
+name: reproducibility-check
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU dependencies
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy opencv-python-headless pycocotools PyYAML scipy scikit-learn pandas matplotlib pytest pyflakes
+      - name: Syntax and static check
+        run: |
+          python -m compileall -q src run_benchmark.py
+          python -m pyflakes src run_benchmark.py tests
+      - name: Unit tests
+        run: pytest -q tests
+      - name: Config and split files present
+        run: |
+          python -c "import yaml; yaml.safe_load(open('configuration.yaml'))"
+          python -c "import json; m=json.load(open('data/splits/split_manifest.json')); print(m['seed'], {k: v['images'] for k, v in m['splits'].items()})"
+      - name: Offline data-pipeline smoke test (synthetic shapes)
+        run: python run_benchmark.py --smoke --synthetic --task prepare
