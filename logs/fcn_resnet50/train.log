@@ -1,0 +1,5 @@
+16:47:28 | fcn_resnet50 | Training fcn_resnet50: 5000 train / 1000 val images, device=mps, amp=False
+16:51:54 | fcn_resnet50 | Training fcn_resnet50: 5000 train / 1000 val images, device=mps, amp=False
+16:58:09 | fcn_resnet50 | epoch 1/25 | loss 0.4873/0.4472 | mIoU 0.4102/0.3937 | 351s+24s *best*
+17:04:21 | fcn_resnet50 | epoch 2/25 | loss 0.4268/0.4012 | mIoU 0.4720/0.5074 | 349s+23s *best*
+17:10:33 | fcn_resnet50 | epoch 3/25 | loss 0.4040/0.3922 | mIoU 0.5168/0.5511 | 348s+23s *best*

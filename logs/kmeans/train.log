@@ -1,0 +1,4 @@
+16:46:53 | kmeans | K-Means fit on 2000000 training pixels from 1000 images; cluster->class histogram of mapping: [32, 0, 0, 0, 0, 0]
+16:47:25 | kmeans | [test] kmeans: mIoU=0.1379 mDice=0.1509 PA=0.8274 BF1=0.0000
+16:51:19 | kmeans | K-Means fit on 2000000 training pixels from 1000 images; cluster->class histogram of mapping: [32, 0, 0, 0, 0, 0]
+16:51:51 | kmeans | [test] kmeans: mIoU=0.1379 mDice=0.1509 PA=0.8274 BF1=0.0000

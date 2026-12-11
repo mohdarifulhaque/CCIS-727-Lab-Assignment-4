@@ -1,0 +1,12 @@
+16:44:12 | prepare | Downloading COCO annotations (~241 MB) from http://images.cocodataset.org/annotations/annotations_trainval2017.zip
+16:44:22 | prepare | Extracting annotations/instances_train2017.json
+16:44:23 | prepare | Extracting annotations/instances_val2017.json
+16:44:23 | prepare | Loading COCO annotations ...
+16:44:28 | prepare | Class mapping (COCO id -> label): {1: 1, 3: 2, 2: 3, 18: 4, 17: 5}
+16:44:29 | prepare | Candidates: train2017=73519, val2017=3120
+16:44:29 | prepare | Downloading 7000 missing images ...
+16:45:39 | prepare | train: {'images': 5000, 'source': 'train2017', 'instances': {'person': 17131, 'bicycle': 517, 'cat': 298, 'dog': 363, 'car': 2763}, 'crowd_annotations': 345}
+16:45:41 | prepare | val: {'images': 1000, 'source': 'val2017', 'instances': {'person': 3523, 'car': 595, 'bicycle': 93, 'cat': 80, 'dog': 59}, 'crowd_annotations': 89}
+16:45:42 | prepare | test: {'images': 1000, 'source': 'val2017', 'instances': {'car': 725, 'person': 3484, 'dog': 64, 'bicycle': 109, 'cat': 62}, 'crowd_annotations': 79}
+16:45:46 | prepare | YOLO dataset written to ./data/yolo
+16:45:46 | prepare | Dataset preparation complete.

@@ -1,0 +1,553 @@
+{
+  "model": "kmeans",
+  "display": "K-Means (traditional)",
+  "task": "traditional",
+  "run_id": "20261209-165110",
+  "seed": 42,
+  "metrics": {
+    "pixel_accuracy": 0.8273828058492296,
+    "mIoU": 0.13789713430820494,
+    "mDice": 0.15092309489485511,
+    "mPrecision": 0.8273828058492296,
+    "mRecall": 0.16666666666666666,
+    "mIoU_fg": 0.0,
+    "mDice_fg": 0.0,
+    "mPrecision_fg": null,
+    "mRecall_fg": 0.0,
+    "per_class": {
+      "background": {
+        "IoU": 0.8273828058492296,
+        "Dice": 0.9055385693691307,
+        "Precision": 0.8273828058492296,
+        "Recall": 1.0,
+        "gt_pixels": 215330786
+      },
+      "person": {
+        "IoU": 0.0,
+        "Dice": 0.0,
+        "Precision": null,
+        "Recall": 0.0,
+        "gt_pixels": 36822532
+      },
+      "car": {
+        "IoU": 0.0,
+        "Dice": 0.0,
+        "Precision": null,
+        "Recall": 0.0,
+        "gt_pixels": 2487857
+      },
+      "bicycle": {
+        "IoU": 0.0,
+        "Dice": 0.0,
+        "Precision": null,
+        "Recall": 0.0,
+        "gt_pixels": 739483
+      },
+      "dog": {
+        "IoU": 0.0,
+        "Dice": 0.0,
+        "Precision": null,
+        "Recall": 0.0,
+        "gt_pixels": 1917008
+      },
+      "cat": {
+        "IoU": 0.0,
+        "Dice": 0.0,
+        "Precision": null,
+        "Recall": 0.0,
+        "gt_pixels": 2957665
+      }
+    },
+    "boundary_precision": null,
+    "boundary_recall": 0.0,
+    "boundary_f1": 0.0,
+    "boundary_tolerance_px": 2,
+    "per_class_boundary_f1": {
+      "person": 0.0,
+      "car": 0.0,
+      "bicycle": 0.0,
+      "dog": 0.0,
+      "cat": 0.0
+    },
+    "small_objects": {
+      "small_coverage": 0.0,
+      "small_detect_rate": 0.0,
+      "small_count": 1958,
+      "medium_coverage": 0.0,
+      "medium_detect_rate": 0.0,
+      "medium_count": 1453,
+      "large_coverage": 0.0,
+      "large_detect_rate": 0.0,
+      "large_count": 1032
+    },
+    "evaluated_images": 1000,
+    "eval_resolution": "512x512"
+  },
+  "efficiency": {
+    "latency_ms_bs1": 2.7902833512052894,
+    "latency_ms_bs1_std": 0.29171596821227447,
+    "throughput_img_s": 359.5842822412001,
+    "throughput_batch_size": 8,
+    "timed_images": 100,
+    "warmup_iters": 2,
+    "peak_infer_gpu_mem_mb": null,
+    "timing_scope": "CPU: Lab features + cluster assignment + mapping"
+  },
+  "training": {
+    "total_train_time_s": 7.755705249961466,
+    "epochs_completed": null,
+    "best_epoch": null,
+    "selection_metric": "none (unsupervised fit + training-only mapping)",
+    "train_time_per_epoch_s": null,
+    "total_time_per_epoch_s": null,
+    "peak_train_gpu_mem_mb": null,
+    "precision": "fp32 (CPU, scikit-learn)",
+    "batch_size": null,
+    "fit_info": {
+      "train_pixels": 2000000,
+      "train_images": 1000,
+      "cluster_to_class": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cluster_class_counts": [
+        [
+          73730,
+          22198,
+          1144,
+          325,
+          1193,
+          1202
+        ],
+        [
+          51167,
+          5344,
+          342,
+          45,
+          429,
+          309
+        ],
+        [
+          79893,
+          9389,
+          1054,
+          434,
+          363,
+          735
+        ],
+        [
+          98931,
+          10410,
+          797,
+          279,
+          500,
+          548
+        ],
+        [
+          28829,
+          4873,
+          212,
+          60,
+          22,
+          47
+        ],
+        [
+          79346,
+          13897,
+          963,
+          407,
+          773,
+          848
+        ],
+        [
+          99513,
+          8938,
+          778,
+          211,
+          376,
+          468
+        ],
+        [
+          24228,
+          7577,
+          116,
+          13,
+          368,
+          322
+        ],
+        [
+          70196,
+          10547,
+          496,
+          156,
+          561,
+          558
+        ],
+        [
+          70639,
+          15257,
+          1306,
+          570,
+          699,
+          887
+        ],
+        [
+          96650,
+          8393,
+          828,
+          272,
+          442,
+          572
+        ],
+        [
+          30085,
+          7813,
+          236,
+          13,
+          436,
+          312
+        ],
+        [
+          37189,
+          11714,
+          266,
+          48,
+          607,
+          599
+        ],
+        [
+          87513,
+          7159,
+          965,
+          113,
+          161,
+          319
+        ],
+        [
+          31416,
+          1358,
+          194,
+          53,
+          47,
+          14
+        ],
+        [
+          17140,
+          5515,
+          848,
+          321,
+          45,
+          94
+        ],
+        [
+          17512,
+          1271,
+          255,
+          7,
+          52,
+          10
+        ],
+        [
+          34376,
+          1489,
+          79,
+          39,
+          27,
+          10
+        ],
+        [
+          84272,
+          8559,
+          1109,
+          541,
+          247,
+          582
+        ],
+        [
+          28560,
+          829,
+          38,
+          19,
+          16,
+          3
+        ],
+        [
+          12019,
+          1004,
+          425,
+          14,
+          128,
+          2
+        ],
+        [
+          14332,
+          4780,
+          75,
+          53,
+          150,
+          13
+        ],
+        [
+          87932,
+          36589,
+          2043,
+          423,
+          1285,
+          1071
+        ],
+        [
+          40073,
+          9889,
+          262,
+          24,
+          643,
+          488
+        ],
+        [
+          70778,
+          9705,
+          1160,
+          443,
+          459,
+          678
+        ],
+        [
+          23951,
+          8227,
+          643,
+          64,
+          400,
+          451
+        ],
+        [
+          29435,
+          3014,
+          281,
+          27,
+          4,
+          18
+        ],
+        [
+          90564,
+          8365,
+          1125,
+          365,
+          182,
+          538
+        ],
+        [
+          41615,
+          3284,
+          253,
+          67,
+          215,
+          143
+        ],
+        [
+          41640,
+          5133,
+          332,
+          45,
+          590,
+          323
+        ],
+        [
+          58488,
+          19552,
+          1201,
+          528,
+          809,
+          853
+        ],
+        [
+          18907,
+          5481,
+          154,
+          63,
+          97,
+          163
+        ]
+      ]
+    },
+    "time_includes": "image loading + feature extraction + K-Means fit + mapping"
+  },
+  "model_info": {
+    "backbone": "none (colour clustering)",
+    "output_stride": 1,
+    "init": "K-Means fit on training pixels",
+    "changes": "training-only majority-vote cluster->class mapping",
+    "implementation": "src/traditional.py"
+  },
+  "environment": {
+    "python": "3.12.0",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "processor": "arm",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "device": "cpu",
+    "gpu": "none (CPU)",
+    "transformers": "5.27.0",
+    "ultralytics": "8.4.231",
+    "cv2": "5.1.0",
+    "sklearn": "1.10.0",
+    "pycocotools": "installed"
+  },
+  "weights_file": "checkpoints/best_kmeans.pkl",
+  "weights_size_mb": 8.001711,
+  "train_checkpoint_size_mb": null,
+  "input_resolution": "512x512",
+  "train_batch_size": null,
+  "params_total": null,
+  "params_trainable": null,
+  "kmeans_clusters": 32,
+  "config_snapshot": {
+    "data": {
+      "classes": [
+        "background",
+        "person",
+        "car",
+        "bicycle",
+        "dog",
+        "cat"
+      ],
+      "coco_names": [
+        "person",
+        "car",
+        "bicycle",
+        "dog",
+        "cat"
+      ],
+      "ignore_index": 255,
+      "train_size": 5000,
+      "val_size": 1000,
+      "test_size": 1000,
+      "min_instance_area": 0,
+      "download_missing": true,
+      "instructor_split_dir": null,
+      "image_size": 512,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "augmentation": {
+      "enabled": true,
+      "scale_range": [
+        0.75,
+        1.5
+      ],
+      "crop": true,
+      "hflip_p": 0.5,
+      "rotation_deg": 10,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.02
+      }
+    },
+    "semantic_training": {
+      "epochs": 25,
+      "batch_size": 8,
+      "eval_batch_size": 8,
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "scheduler": "cosine",
+      "amp": "auto",
+      "loss": {
+        "ce_weight": 0.5,
+        "dice_weight": 0.5,
+        "dice_smooth": 1.0
+      },
+      "pretrained": true
+    },
+    "instance_training": {
+      "epochs": 25,
+      "batch_size": 4,
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "amp": "auto"
+    },
+    "instance_models": {
+      "maskrcnn": {
+        "display": "Mask R-CNN (R50-FPN)",
+        "weights": "COCO_V1",
+        "min_size": 512,
+        "max_size": 512,
+        "trainable_backbone_layers": 3
+      },
+      "yolo_seg": {
+        "display": "YOLO11n-seg",
+        "checkpoint": "yolo11n-seg.pt",
+        "imgsz": 512,
+        "batch": 8,
+        "workers": 4
+      }
+    },
+    "instance_eval": {
+      "score_threshold": 0.001,
+      "max_detections": 100,
+      "nms_iou": 0.6,
+      "vis_score_threshold": 0.5
+    },
+    "evaluation": {
+      "boundary_tolerance_px": 2,
+      "save_all_pred_masks": true,
+      "num_visualizations": 12,
+      "small_object_bins": {
+        "small": 1024,
+        "medium": 9216
+      }
+    },
+    "efficiency": {
+      "warmup_iters": 10,
+      "timed_images": 100,
+      "throughput_batch_size": 8
+    },
+    "traditional": {
+      "per_image_k": 4,
+      "global_k": 32,
+      "features": "lab",
+      "pixels_per_image": 2000,
+      "max_train_images": 1000
+    }
+  }
+}

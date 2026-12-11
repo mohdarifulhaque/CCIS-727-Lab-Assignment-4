@@ -1,0 +1,7 @@
+16:44:12 | benchmark | run_id=20261209-164412 device=mps task=prepare model=all
+16:46:44 | benchmark | run_id=20261209-164643 device=mps task=all model=all
+16:46:44 | benchmark | ========== kmeans ==========
+16:47:27 | benchmark | ========== fcn_resnet50 ==========
+16:51:10 | benchmark | run_id=20261209-165110 device=mps task=all model=all
+16:51:10 | benchmark | ========== kmeans ==========
+16:51:53 | benchmark | ========== fcn_resnet50 ==========
